@@ -14,6 +14,17 @@ def generate_roadmap(goal, level):
         "Learn NumPy and pandas",
         "Learn data visualization",
         "Analyze a dataset"
+    ],
+    "intermediate": [
+        "Learn statistics",
+        "Learn scikit-learn",
+        "Train a machine learning model",
+        "Evaluate model performance"
+    ],
+    "advanced": [
+        "Study deep learning",
+        "Learn neural networks",
+        "Build an end-to-end ML project"
     ]
 },
         "python": {

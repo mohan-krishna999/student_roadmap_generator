@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Roadmap Generator</title>
+</head>
+<body>
+    <h1>Student Roadmap Generator</h1>
+
+    <form method="POST">
+        <label>Learning goal</label>
+        <select name="goal">
+            <option value="python">Python</option>
+            <option value="web">Web Development</option>
+            <option value="data science">Data Science</option>
+        </select>
+
+        <label>Skill level</label>
+        <select name="level">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+        </select>
+
+        <button type="submit">Generate Roadmap</button>
+    </form>
+
+    {% if roadmap %}
+        <h2>Your Learning Roadmap</h2>
+        <ol>
+            {% for step in roadmap %}
+                <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+</body>
+</html>

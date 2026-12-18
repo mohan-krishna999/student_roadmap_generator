@@ -1,5 +1,21 @@
 def generate_roadmap(goal, level):
     roadmaps = {
+        "web": {
+    "beginner": [
+        "Learn HTML",
+        "Learn CSS",
+        "Learn JavaScript basics",
+        "Build a personal website"
+    ]
+},
+"data science": {
+    "beginner": [
+        "Learn Python basics",
+        "Learn NumPy and pandas",
+        "Learn data visualization",
+        "Analyze a dataset"
+    ]
+},
         "python": {
             "beginner": [
                 "Learn variables and data types",
@@ -24,7 +40,7 @@ def generate_roadmap(goal, level):
     return roadmaps.get(goal, {}).get(level, ["Roadmap unavailable"])
 
 
-goal = input("Enter your goal (python): ").strip().lower()
+goal = input("Enter goal (python/web/data science): ").strip().lower()
 level = input("Enter level (beginner/intermediate/advanced): ").strip().lower()
 
 print("\nYour Learning Roadmap")

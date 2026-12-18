@@ -2,36 +2,90 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Student Roadmap Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roadmap Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Student Roadmap Generator</h1>
 
-    <form method="POST">
-        <label>Learning goal</label>
-        <select name="goal">
-            <option value="python">Python</option>
-            <option value="web">Web Development</option>
-            <option value="data science">Data Science</option>
-        </select>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand">
+                <span class="logo">R</span>
+                <span>Roadmap Studio</span>
+            </div>
+            <span class="nav-tag">Student Edition</span>
+        </div>
+    </header>
 
-        <label>Skill level</label>
-        <select name="level">
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
-        </select>
+    <main class="container">
 
-        <button type="submit">Generate Roadmap</button>
-    </form>
+        <section class="hero">
+            <span class="badge">✦ LEARNING PLANNER</span>
+            <h1>Your learning journey<br>starts here.</h1>
+            <p>Choose a subject and skill level to generate your step-by-step learning roadmap.</p>
+        </section>
 
-    {% if roadmap %}
-        <h2>Your Learning Roadmap</h2>
-        <ol>
-            {% for step in roadmap %}
-                <li>{{ step }}</li>
-            {% endfor %}
-        </ol>
-    {% endif %}
+        <section class="panel">
+            <div class="panel-heading">
+                <span class="icon">🎯</span>
+                <div>
+                    <h2>Create your roadmap</h2>
+                    <p>Personalize your learning plan below.</p>
+                </div>
+            </div>
+
+            <form method="POST">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="goal">Learning goal</label>
+                        <select id="goal" name="goal" required>
+                            <option value="python">Python</option>
+                            <option value="web">Web Development</option>
+                            <option value="data science">Data Science</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="level">Skill level</label>
+                        <select id="level" name="level" required>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit">Generate Roadmap →</button>
+            </form>
+        </section>
+
+        {% if roadmap %}
+        <section class="panel results">
+            <div class="panel-heading">
+                <span class="icon">📚</span>
+                <div>
+                    <h2>Your learning roadmap</h2>
+                    <p>Follow these steps in order.</p>
+                </div>
+            </div>
+
+            <ol class="timeline">
+                {% for step in roadmap %}
+                <li>
+                    <span class="number">{{ loop.index }}</span>
+                    <span>{{ step }}</span>
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+        {% endif %}
+
+    </main>
+
+    <footer>
+        Roadmap Studio · Built for students
+    </footer>
+
 </body>
 </html>

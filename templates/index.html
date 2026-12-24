@@ -4,87 +4,144 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Roadmap Studio</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
     <header class="navbar">
-        <div class="nav-inner">
+        <div class="nav-content">
             <div class="brand">
                 <span class="logo">R</span>
-                <span>Roadmap Studio</span>
+                Roadmap Studio
             </div>
-            <span class="nav-tag">Student Edition</span>
+
+            <span class="tag">Student Edition</span>
         </div>
     </header>
 
     <main class="container">
 
         <section class="hero">
-            <span class="badge">✦ LEARNING PLANNER</span>
-            <h1>Your learning journey<br>starts here.</h1>
-            <p>Choose a subject and skill level to generate your step-by-step learning roadmap.</p>
+            <span class="badge">LEARNING PLATFORM</span>
+
+            <h1>Build Your Learning Roadmap</h1>
+
+            <p>
+                Choose your learning goal and skill level
+                to create your personalized learning path.
+            </p>
         </section>
 
-        <section class="panel">
-            <div class="panel-heading">
-                <span class="icon">🎯</span>
-                <div>
-                    <h2>Create your roadmap</h2>
-                    <p>Personalize your learning plan below.</p>
-                </div>
-            </div>
+        <section class="card">
+            <h2>Customize Your Roadmap</h2>
+
+            <p class="muted">
+                Select your preferences below.
+            </p>
 
             <form method="POST">
+
                 <div class="form-grid">
+
                     <div class="field">
-                        <label for="goal">Learning goal</label>
+                        <label for="goal">Learning Goal</label>
+
                         <select id="goal" name="goal" required>
-                            <option value="python">Python</option>
-                            <option value="web">Web Development</option>
-                            <option value="data science">Data Science</option>
+
+                            <option value="python"
+                                {% if goal == "python" %}selected{% endif %}>
+                                Python
+                            </option>
+
+                            <option value="web"
+                                {% if goal == "web" %}selected{% endif %}>
+                                Web Development
+                            </option>
+
+                            <option value="data science"
+                                {% if goal == "data science" %}selected{% endif %}>
+                                Data Science
+                            </option>
+
+                            <option value="ai engineering"
+                                {% if goal == "ai engineering" %}selected{% endif %}>
+                                AI Engineering
+                            </option>
+
                         </select>
                     </div>
 
                     <div class="field">
-                        <label for="level">Skill level</label>
+                        <label for="level">Skill Level</label>
+
                         <select id="level" name="level" required>
-                            <option value="beginner">Beginner</option>
-                            <option value="intermediate">Intermediate</option>
-                            <option value="advanced">Advanced</option>
+
+                            <option value="beginner"
+                                {% if level == "beginner" %}selected{% endif %}>
+                                Beginner
+                            </option>
+
+                            <option value="intermediate"
+                                {% if level == "intermediate" %}selected{% endif %}>
+                                Intermediate
+                            </option>
+
+                            <option value="advanced"
+                                {% if level == "advanced" %}selected{% endif %}>
+                                Advanced
+                            </option>
+
                         </select>
                     </div>
+
                 </div>
 
-                <button type="submit">Generate Roadmap →</button>
+                <button type="submit">
+                    Generate Roadmap →
+                </button>
+
             </form>
         </section>
 
         {% if roadmap %}
-        <section class="panel results">
-            <div class="panel-heading">
-                <span class="icon">📚</span>
-                <div>
-                    <h2>Your learning roadmap</h2>
-                    <p>Follow these steps in order.</p>
-                </div>
-            </div>
+
+        <section class="card result">
+
+            <span class="badge">YOUR LEARNING PATH</span>
+
+            <h2>{{ goal | title }} Roadmap</h2>
+
+            <p class="muted">
+                Level: {{ level | title }}
+            </p>
 
             <ol class="timeline">
+
                 {% for step in roadmap %}
+
                 <li>
-                    <span class="number">{{ loop.index }}</span>
+                    <span class="number">
+                        {{ loop.index }}
+                    </span>
+
                     <span>{{ step }}</span>
                 </li>
+
                 {% endfor %}
+
             </ol>
+
         </section>
+
         {% endif %}
 
     </main>
 
     <footer>
-        Roadmap Studio · Built for students
+        Roadmap Studio · Built for Students
     </footer>
 
 </body>

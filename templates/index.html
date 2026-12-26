@@ -8,7 +8,33 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 </head>
+<script>
+    const lessons = document.querySelectorAll(".lesson-check");
 
+    function updateProgress() {
+        const completed = document.querySelectorAll(".lesson-check:checked").length;
+        const total = lessons.length;
+
+        const percentage = total > 0 ? (completed / total) * 100 : 0;
+
+        document.getElementById("percentage").textContent =
+            percentage.toFixed(2) + "%";
+
+        document.getElementById("progress-bar").value = percentage;
+    }
+
+    lessons.forEach(function(lesson) {
+        lesson.addEventListener("change", updateProgress);
+    });
+
+    updateProgress();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
 <body>
 
     <header class="navbar">
@@ -118,24 +144,49 @@
                 Level: {{ level | title }}
             </p>
 
-            <ol class="timeline">
+                <div class="progress-section">
+        <h3>Learning Progress</h3>
+        <p id="percentage">0%</p>
+        <progress id="progress-bar" value="0" max="100"></progress>
+    </div>
 
-                {% for step in roadmap %}
-
-                <li>
-                    <span class="number">
-                        {{ loop.index }}
-                    </span>
-
-                    <span>{{ step }}</span>
-                </li>
-
-                {% endfor %}
-
-            </ol>
+    <ol class="timeline">
+        {% for step in roadmap %}
+        <li>
+            <span class="number">{{ loop.index }}</span>
+            <label>
+                <input type="checkbox" class="lesson-check">
+                {{ step }}
+            </label>
+        </li>
+        {% endfor %}
+    </ol>
 
         </section>
+{% if resources %}
+<section class="card resources">
+    <h2>📚 Learning Resources</h2>
 
+    <h3>📝 Study Notes</h3>
+    <ul>
+        {% for note in resources.notes %}
+        <li>{{ note }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>📄 PDF Notes</h3>
+    <a href="{{ url_for('static', filename=resources.pdf) }}">
+        Open Python Notes PDF
+    </a>
+
+    <h3>▶️ Video Tutorial</h3>
+    <a href="{{ resources.video }}"
+       target="_blank"
+       rel="noopener">
+        Watch Python Full Course
+    </a>
+</section>
+{% endif %}
         {% endif %}
 
     </main>
